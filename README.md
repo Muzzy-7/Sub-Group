@@ -1,8 +1,4 @@
-# SubGroup • personal Chrome prototype
-Extract the zip. In chrome://extensions enable Developer mode and Load unpacked the directory containing manifest.json. Pin SubGroup.
-
-Select ordinary HTTP(S) tabs with Ctrl or Shift. Alt+Shift+G opens the toolbar. Create a marker in the first selected native group or a new Studies group. Use ↳ to create empty children, + to assign selected tabs, or drag rows inside the organizer. Right-click a page or supported tab to organize it. Click a marker then its folder row or press Alt+Shift+Y on a managed tab. Use Chrome's native label to hide the entire group.
-
-Keep minimized windows open. Folding preserves running pages subject to Chrome memory management. Unfold before moving folders between groups. Use one working window. Avoid manually rearranging managed tabs. × forgets an entry, leaving its tab open. Close obsolete markers manually. Colors appear in the organizer. Refocus markers to refresh titles.
-
-↻ reopens missing visible entries in the root tree. Expand saved folders first. After restarting Chrome, restored web tabs may be duplicated because IDs change. Restoring URLs cannot restore drafts. Titles and full URLs are stored locally, including potentially sensitive query strings. No server or analytics. Remove the extension to clear its storage.
+Load unpacked in chrome://extensions with Developer mode enabled. Disable v0.1 during tests.
+Use three adjacent disposable native groups in one window with at least one ordinary tab each. Keep an ungrouped tab active. Link Studies → Assignments, then Assignments → Math using the toolbar. Click Assignments to fold it, then Studies. Reopen Studies and check Assignments remains collapsed. Expand it to see Math.
+This experiment uses real tabs and native labels. No URL access, page scripts, forced sleep, or tab closing. Chrome controls memory. Expanded groups are peers. Order may change. Chrome may sync changes to saved groups. Avoid shared or important groups. Do not move, close or ungroup linked tabs during the test. Restore and unlink before restarting or disabling the extension. Session loss while folded leaves tabs together, without subgroup metadata.
+Optional mocked test with Node 22: node test.cjs. The intentional cycle rejection prints an error before PASS.
