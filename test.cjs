@@ -12,6 +12,12 @@ global.chrome={runtime:{onMessage:{addListener(fn){listener=fn}}},storage:{sessi
  for(const g of [...groups])if(!tabs.some(t=>t.groupId===g.id))groups.splice(groups.indexOf(g),1)
  return groupId
 }}}
+const disk={}
+const event={addListener(){}}
+chrome.storage.local={get:async()=>structuredClone(disk),set:async d=>Object.assign(disk,structuredClone(d)),remove:async k=>delete disk[k]}
+chrome.contextMenus={onClicked:event}
+chrome.runtime.onInstalled=chrome.runtime.onStartup=chrome.tabGroups.onCreated=chrome.tabs.onActivated=chrome.tabs.onUpdated=event
+tabs.forEach(t=>t.url="https://example.com/"+t.id)
 require("./worker.js")
 const run=(op,p,c)=>new Promise(resolve=>listener({op,p,c,win:1},null,resolve))
 async function fold(title,value){
@@ -23,6 +29,9 @@ async function fold(title,value){
  assert.match((await run("link",3,1)).error,/ancestor/)
  await fold("G2",true);await fold("G1",true)
  assert.equal(groups.length,1)
+for(const key of Object.keys(data))delete data[key]
+groups[0].id=77
+tabs.forEach(t=>{t.id+=100;t.groupId=77})
  await fold("G1",false)
  assert.equal(groups.length,2)
  assert.equal(groups[1].collapsed,true)
@@ -32,3 +41,4 @@ async function fold(title,value){
  assert.deepEqual(tabs.map(t=>groups.find(g=>g.id===t.groupId).title),["G1","G2","G3"])
  console.log("PASS")
 })()
+

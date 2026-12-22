@@ -1,15 +1,1 @@
-{
-  "manifest_version": 3,
-  "name": "SubGroup Native Lab",
-  "version": "0.2.0",
-  "permissions": [
-    "tabGroups",
-    "storage"
-  ],
-  "background": {
-    "service_worker": "worker.js"
-  },
-  "action": {
-    "default_popup": "popup.html"
-  }
-}
+{"manifest_version":3,"name":"SubGroup","version":"0.3.0","permissions":["tabs","tabGroups","storage","contextMenus"],"background":{"service_worker":"worker.js"},"action":{"default_title":"SubGroup"}}
